@@ -9,6 +9,8 @@ Jogo 3D de treinamento sobre o trabalho da área de Inventários. É para uma pe
 3. **Inventário florestal:** dirigir até o módulo e contar as peças.
 4. **Porto de Santos:** contar a celulose por comprimento, altura e profundidade.
 
+As fases são obrigatórias e seguem esta ordem: a próxima só abre quando a anterior termina. Quem sai no meio volta de onde parou, e um botão na tela inicial apaga o progresso e recomeça do zero.
+
 O progresso, o nome e o personagem ficam salvos só no navegador de quem joga. Nada é enviado para servidor.
 
 Pessoas, lotes, saldos e valores de ajuste são exemplos fictícios. As faixas de aprovação seguem a política de inventários.

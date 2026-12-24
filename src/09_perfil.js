@@ -5,7 +5,7 @@ const gravaPF=()=>{try{localStorage.setItem(PFK,JSON.stringify(PF))}catch(e){}};
 const MOD={},FOTOE={},CARG={},SKIN=['eu','ela','eu_e','ela_e','marta','marta_e'],skI=()=>PF.sk==='f'?'ela':'eu',skE=()=>PF.sk==='f'?'ela_e':'eu_e';
 const um=c=>CARG[c]=CARG[c]||(c==='anim2'?trazSentar():umaPessoa(c).then(m=>{MOD[c]=m;if(!['lia','dudu','teo','eu_e','ela_e'].includes(c))FOTOE[c]=retrato(m);if(!SKIN.includes(c)){RP[c]=m;if(FOTOE[c])FOTOS[c]=FOTOE[c]}if(c==='oper'){RP.almo=RP.conf=m;FOTOS.almo=FOTOS.conf=FOTOE.oper}if(c==='davi'){RP.maq=RP.port=m;FOTOS.maq=FOTOS.port=FOTOE.davi}if(st==='menu')veste(0)})).catch(e=>{delete CARG[c];throw e});
 const PRONTO={},traz=async(l,prog_)=>{let n=0;await Promise.all(l.map(c=>um(c).then(()=>{PRONTO[c]=1;prog_?.(++n/l.length)})))};
-async function trazSentar(){await base();const j=await(await pegaP('anim2.json')).json();abreAnim(j.m,j.b64);Object.assign(PJ.anim,j.m)}
+async function trazSentar(){await base();const j=await(await pegaP('anim2.json')).json();await abreAnim(j.m,j.b64);Object.assign(PJ.anim,j.m)}
 const depois=l=>traz(l).catch(e=>console.warn('segundo plano: '+e.message));
 /* espera o que a fase precisa, com aviso na tela e nova tentativa se a internet falhar. Devolve falso se a pessoa saiu antes */
 let vez=0;
@@ -21,12 +21,12 @@ function vestePecas(cap,col){const E_=MOD[skE()],I_=MOD[skI()];if(!E_||!I_)retur
 /* a mesma pessoa em outro lugar, com movimento próprio */
 const irmao=R=>({...R,O:new Float32Array(672),q:R.b.map(()=>[0,0,0,1]),G:R.b.map(()=>[0,0,0,1]),X:R.b.map(()=>[0,0,0]),t:Math.random()*4,sn:.5,x:null});
 /* primeira tela */
-function telaQuem(v){document.body.classList.remove('novo');$('quem').hidden=!v;$('menu').hidden=!!v;if(!v)return;$('nome').value=$('nome').value||PF.nome||le()?.nome||'';if(PF.sk)document.querySelectorAll('#quem input[name=sk]').forEach(i=>i.checked=i.value===PF.sk);confQ()}
+function telaQuem(v){document.body.classList.remove('novo');$('quem').hidden=!v;$('menu').hidden=!!v;if(!v)return;$('nome').value=$('nome').value||PF.nome||le()?.nome||'';if(PF.sk)document.querySelectorAll('#quem input[name=sk]').forEach(i=>i.checked=i.value===PF.sk);const i=onde();$('qok').textContent=i||TRI[0].le()?.f>0?'Pronto':'Começar';confQ()}
 const escolhido=()=>document.querySelector('#quem input[name=sk]:checked')?.value||'',confQ=()=>{$('qok').disabled=!nomeS()||!escolhido();$('qav').textContent=!nomeS()?'Escreva seu nome para continuar.':!escolhido()?'Escolha um personagem.':''};
 $('nome').addEventListener('input',confQ);document.querySelectorAll('#quem input[name=sk]').forEach(i=>i.addEventListener('change',()=>{confQ();PF.sk=escolhido();adianta()}));
 $('nome').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('qok').disabled)$('qok').click()});
-$('qok').onclick=()=>{audio();PF.nome=nomeS();PF.sk=escolhido();gravaPF();telaQuem(0);menu();adianta()};
+$('qok').onclick=()=>{audio();PF.nome=nomeS();PF.sk=escolhido();gravaPF();telaQuem(0);menu();const i=onde(),q=TRI[i]?.le();if(!i&&!(q&&q.f>0))segue();else adianta()};
 $('trocar').onclick=()=>{audio();telaQuem(1)};
 /* enquanto a pessoa lê o menu, já vai baixando a próxima fase */
-const adianta=()=>{const q=leE();depois(q&&q.f>4?['marta',...(PF.sk?[skI()]:[])]:['rec','marta_e',...(PF.sk?[skE()]:[])])};
+const adianta=()=>{const i=onde(),sk=PF.sk;depois(i?['marta',...(sk?[skI()]:[]),...(i<4?['oper','davi']:[])]:['rec','marta_e',...(sk?[skE()]:[])])};
 

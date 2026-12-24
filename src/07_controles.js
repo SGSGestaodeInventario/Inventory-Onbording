@@ -19,10 +19,15 @@ for(const[i,k]of[['pa','a'],['pf','f']]){const b=$(i);b.onpointerdown=e=>{e.prev
  cv.addEventListener('pointermove',e=>{if(e.pointerId===ji){let x=(e.clientX-jx)/52,y=(e.clientY-jy)/52;const l=hypot(x,y);if(l>1){x/=l;y/=l}if(CAR&&CAR.on)y=0;joy.x=x;joy.y=-y;K.style.transform=`translate(${x*40}px,${y*40}px)`}else if(e.pointerId===ci){const g=(e.clientX-cx)*(loc?.0105:.0065);if(CAR&&CAR.on)CAR.orb=(CAR.orb||0)-g;else camA-=g;cx=e.clientX}});
  const f=e=>{if(e.pointerId===ji){ji=null;joy.x=joy.y=0;K.style.transform='';J.classList.remove('on');J.style.left=J.style.top=''}if(e.pointerId===ci){ci=null;giraC=0}};cv.addEventListener('pointerup',f);cv.addEventListener('pointercancel',f)}
 document.addEventListener('gesturestart',e=>e.preventDefault());
-const doZero={0:()=>{E=novoE();joga(0)},1:()=>{E=novoF();jogaF(0)},2:()=>{E=novoP();jogaP(0)},3:()=>{E=novoEs();jogaE(0)}};$('ofi').onclick=()=>{audio();const q=leE();E=q&&q.f>0&&q.f<5?{...novoEs(),...q,nome:nomeS()}:novoEs();jogaE(E.f)};$('ofiz').onclick=()=>{audio();doZero[3]()};
-$('floz').onclick=()=>{audio();doZero[1]()};$('ptoz').onclick=()=>{audio();doZero[2]()};
+/* trilha obrigatória: escritório, papel, florestal e porto, nesta ordem. A fase seguinte só abre quando a anterior termina */
+const doZero={0:()=>{E=novoE();joga(0)},1:()=>{E=novoF();jogaF(0)},2:()=>{E=novoP();jogaP(0)},3:()=>{E=novoEs();jogaE(0)}},
+ TRI=[{m:3,n:'O escritório',F:FN0,K:5,le:leE,novo:novoEs,vai:i=>jogaE(i)},{m:0,n:'Estoque de papel',F:FN,K:6,le,novo:novoE,vai:i=>joga(i)},{m:1,n:'Inventário florestal',F:FN2,K:5,le:leF,novo:novoF,vai:i=>jogaF(i)},{m:2,n:'Porto de Santos',F:FN3,K:5,le:leP,novo:novoP,vai:i=>jogaP(i)}],
+ onde=()=>{const i=TRI.findIndex(t=>{const q=t.le();return!q||!(q.f>=t.K)});return i<0?TRI.length:i},
+ segue=()=>{const t=TRI[onde()];if(!t)return menu();const q=t.le(),n=nomeS();E=q&&q.f>0?{...t.novo(),...q}:t.novo();if(n)E.nome=n;t.vai(E.f)},
+ zeraTudo=()=>{for(const k of[CH,CH2,CH3,CH4,'treino-inventario-real'])try{localStorage.removeItem(k)}catch(e){}menu();telaQuem(1)};
+$('seg').onclick=()=>{audio();segue()};$('rec').onclick=()=>{$('recq').hidden=false;$('rec').hidden=$('seg').hidden=true;$('recn').focus()};$('recn').onclick=()=>menu();$('recs').onclick=()=>{audio();zeraTudo()};
 $('mnu').onclick=()=>{audio();pausa(1)};$('pvol').onclick=()=>pausa(0);$('pzer').onclick=()=>{const m=E.m||0;pausa(0);doZero[m]()};$('pini').onclick=()=>{pausa(0);menu()};$('psom').onclick=()=>{$('som').onclick();$('psom').textContent=$('som').textContent};
-$('novo').onclick=()=>{audio();E=novoE();joga(0)};$('cont').onclick=()=>{audio();{const n=nomeS();E={...novoE(),...le()};if(n)E.nome=n}joga(E.f)};$('den').onclick=()=>{audio();if(E.m===3)doZero[3]();else if(E.m===2){E=novoP();jogaP(0)}else if(E.m){E=novoF();jogaF(0)}else{E=novoE();joga(0)}};$('prox').onclick=()=>{audio();if(E.m===3)doZero[0]();else if(E.m){E=novoP();jogaP(0)}else{E=novoF();jogaF(0)}};$('pto').onclick=()=>{audio();const q=leP(),n=nomeS();E=q&&q.f>0&&q.f<5?{...novoP(),...q}:novoP();if(n)E.nome=n;jogaP(E.f)};$('flo').onclick=()=>{audio();const q=leF(),n=nomeS();E=q&&q.f>0&&q.f<5?{...novoF(),...q}:novoF();if(n)E.nome=n;jogaF(E.f)};$('sair').onclick=()=>menu();
+$('den').onclick=()=>{audio();zeraTudo()};$('prox').onclick=()=>{audio();const m=E.m||0,i=TRI.findIndex(t=>t.m===m);doZero[TRI[i+1].m]()};$('sair').onclick=()=>menu();
 $('som').onclick=()=>{sons^=1;$('som').textContent=sons?'Som ligado':'Som desligado';$('som').setAttribute('aria-pressed',!!sons)};
 
 /* ===== Passo ===== */
