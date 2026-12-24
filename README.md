@@ -11,7 +11,7 @@ Jogo 3D de treinamento sobre o trabalho da área de Inventários. É para uma pe
 
 O progresso, o nome e o personagem ficam salvos só no navegador de quem joga. Nada é enviado para servidor.
 
-Pessoas, lotes, saldos, valores de ajuste e faixas de aprovação são exemplos fictícios.
+Pessoas, lotes, saldos e valores de ajuste são exemplos fictícios. As faixas de aprovação seguem a política de inventários.
 
 ## Como abrir
 
